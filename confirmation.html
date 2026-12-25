@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Booking Confirmed!</h1>
+    <p>Your table has been successfully reserved.</p>
+</header>
+
+<div class="container">
+
+    <h2>Thank You, {{ name }}!</h2>
+
+    <h3>Your Booking Details</h3>
+    <div class="reminder">
+    <h3>Booking Reminder</h3>
+    <p>Please arrive 10 minutes before your booking time.</p>
+    <p>Thank you for choosing our restaurant!</p>
+</div>
+
+    <p><strong>Customer Name:</strong> {{ name }}</p>
+    <p><strong>Booking Date:</strong> {{ booking_date }}</p>
+    <p><strong>Booking Time:</strong> {{ booking_time }}</p>
+    <p><strong>Number of Guests:</strong> {{ guests }}</p>
+    <p><strong>Table Number:</strong> {{ table_number }}</p>
+
+    <a href="/">
+        <button type="button">Back to Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Kitchen Display{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Kitchen Display</h1>
+<p>View and manage customer orders</p>
+
+<h2>Customer Orders</h2>
+
+{% if orders %}
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <h3>Order #{{ order.order_id }}</h3>
+
+        <p><strong>Customer:</strong> {{ order.customer_name }}</p>
+        <p><strong>Table:</strong> {{ order.table_number }}</p>
+        <p><strong>Food:</strong> {{ order.item_name }}</p>
+        <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+        <p><strong>Price:</strong> ₹{{ order.price }}</p>
+        <p><strong>Current Status:</strong> {{ order.status }}</p>
+
+        <form method="POST" action="/update_status">
+
+            <input type="hidden"
+                   name="order_id"
+                   value="{{ order.order_id }}">
+
+            <label>Update Status:</label>
+
+            <select name="status" required>
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Completed">Completed</option>
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No orders available.</p>
+
+{% endif %}
+
+{% endblock %}

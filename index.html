@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Management System{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to Our Restaurant!</h1>
+
+<img src="{{ url_for('static', filename='images/restaurant.avif') }}"
+     alt="Restaurant Interior"
+     width="600">
+
+<p>Enjoy delicious food with your family and friends.</p>
+
+<h2 id="menu">Our Services</h2>
+
+<p>🍕 Food Menu</p>
+<p>🍽️ Table Booking</p>
+<p>🧾 Easy Billing</p>
+<p>👨‍🍳 Order Management</p>
+
+<h2 id="booking">Book Your Table</h2>
+
+<a href="/booking">
+    <button>Book Now</button>
+</a>
+
+<h2 id="contact">Contact Us</h2>
+
+<p>Welcome! Visit us for a wonderful dining experience.</p>
+
+{% endblock %}

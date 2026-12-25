@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Menu{% endblock %}
+
+{% block content %}
+
+<h1>Our Restaurant Menu</h1>
+<p>Delicious food for everyone!</p>
+
+<h2>Our Food Items</h2>
+
+{% for category in ['Veg', 'Non-Veg', 'Drinks'] %}
+
+    <h2>{{ category }} Items</h2>
+
+    <div class="table-layout">
+
+        {% for item in menu_items %}
+
+            {% if item.category == category %}
+
+                <div class="table-card">
+
+                    <h3>{{ item.item_name }}</h3>
+
+                    <p>Category: {{ item.category }}</p>
+
+                    <p>Price: ₹{{ item.price }}</p>
+
+                    {% if item.availability == 1 %}
+                        <p class="available">Available</p>
+                    {% else %}
+                        <p style="color:red;">Not Available</p>
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+{% endfor %}
+
+{% endblock %}

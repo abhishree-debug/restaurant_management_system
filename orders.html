@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Orders{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Order Management</h1>
+<p>Place your food orders here!</p>
+
+<h2>Place Your Order</h2>
+
+<form method="POST" action="/orders">
+
+    <label>Customer Name:</label><br>
+    <input type="text"
+           name="customer_name"
+           placeholder="Enter customer name"
+           required>
+    <br><br>
+
+    <label>Table Number:</label><br>
+    <input type="number"
+           name="table_id"
+           placeholder="Enter table ID"
+           required>
+    <br><br>
+
+    <label>Food Item:</label><br>
+
+    <select name="item_id" required>
+        <option value="">Select Food Item</option>
+
+        {% for item in menu_items %}
+            <option value="{{ item.item_id }}">
+                {{ item.item_name }}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label><br>
+    <input type="number"
+           name="quantity"
+           min="1"
+           value="1"
+           required>
+
+    <br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+<hr>
+
+<h2>Order History</h2>
+
+{% if order_history %}
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Order ID</th>
+        <th>Customer Name</th>
+        <th>Table Number</th>
+        <th>Food Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Order Status</th>
+    </tr>
+
+    {% for order in order_history %}
+    <tr>
+        <td>{{ order.order_id }}</td>
+        <td>{{ order.customer_name }}</td>
+        <td>{{ order.table_number }}</td>
+        <td>{{ order.item_name }}</td>
+        <td>{{ order.quantity }}</td>
+        <td>{{ order.price }}</td>
+        <td>{{ order.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>No orders available yet.</p>
+{% endif %}
+
+{% endblock %}

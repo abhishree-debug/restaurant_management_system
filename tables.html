@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Table Layout{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Table Layout</h1>
+<p>Our Seating Arrangement</p>
+
+<h2>Restaurant Tables</h2>
+
+<div class="table-layout">
+
+    {% for table in tables %}
+
+    <div class="table-card">
+
+        <h3>Table {{ table.table_number }}</h3>
+
+        <p>Capacity: {{ table.capacity }} Guests</p>
+
+        {% if table.status == 'Available' %}
+            <p class="available">Available</p>
+        {% else %}
+            <p class="occupied">Occupied</p>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

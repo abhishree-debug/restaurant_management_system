@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Sales Report{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Sales Report</h1>
+
+<hr>
+
+<h2>Sales Summary</h2>
+
+<p><strong>Total Bills:</strong>
+{{ summary.total_bills }}</p>
+
+<p><strong>Total Sales:</strong>
+₹ {{ summary.total_sales }}</p>
+
+<hr>
+
+<h2>Payment Method Summary</h2>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Payment Method</th>
+        <th>Number of Payments</th>
+        <th>Total Amount</th>
+    </tr>
+
+    {% for payment in payment_summary %}
+    <tr>
+        <td>{{ payment.payment_method }}</td>
+        <td>{{ payment.payment_count }}</td>
+        <td>₹ {{ payment.amount }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}

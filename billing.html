@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Billing{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Billing System</h1>
+<p>Generate Customer Bills</p>
+
+<h2>Generate Bill</h2>
+
+<form method="POST" action="/billing">
+
+    <label>Enter Order ID:</label><br>
+
+    <input type="number"
+           name="order_id"
+           placeholder="Enter Order ID"
+           min="1"
+           required>
+
+    <br><br>
+
+    <button type="submit">Generate Bill</button>
+
+</form>
+
+{% if bill %}
+
+<hr>
+
+<h2>Customer Bill</h2>
+
+<p><strong>Order ID:</strong> {{ bill.order_id }}</p>
+<p><strong>Customer:</strong> {{ bill.customer_name }}</p>
+<p><strong>Table Number:</strong> {{ bill.table_number }}</p>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Food Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+    </tr>
+
+    {% for item in bill['items'] %}
+
+    <tr>
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.total }}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<h3>Grand Total: ₹{{ bill.grand_total }}</h3>
+
+<button onclick="window.print()">Print Bill</button>
+
+{% endif %}
+
+<hr>
+
+<h2>Payment Details</h2>
+
+<form method="POST" action="/billing">
+
+    <label>Order ID:</label><br>
+    <input type="number" name="order_id" required>
+    <br><br>
+
+    <label>Payment Method:</label><br>
+    <select name="payment_method" required>
+        <option value="">Select Payment Method</option>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+        <option value="Card">Card</option>
+    </select>
+    <br><br>
+
+    <button type="submit" name="save_payment">
+        Save Payment
+    </button>
+
+</form>
+
+{% if payment_saved %}
+    <h2>Payment Saved Successfully!</h2>
+    <p>Your payment details have been stored in the database.</p>
+{% endif %}
+
+{% endblock %}

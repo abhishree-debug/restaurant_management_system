@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Restaurant Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Admin Dashboard</h1>
+<p>Manage Your Restaurant</p>
+
+<h2>Admin Panel</h2>
+
+<h3>Restaurant Statistics</h3>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h4>Total Customers</h4>
+        <p>{{ total_customers }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h4>Total Menu Items</h4>
+        <p>{{ total_menu_items }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h4>Total Bookings</h4>
+        <p>{{ total_bookings }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h4>Total Orders</h4>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h4>Total Bills</h4>
+        <p>{{ total_bills }}</p>
+    </div>
+
+</div>
+
+<h3>Restaurant Management</h3>
+
+<ul>
+    <li><a href="/menu">Manage Menu Items</a></li>
+    <li><a href="/booking">Manage Bookings</a></li>
+    <li><a href="/tables">Manage Tables</a></li>
+    <li><a href="/orders">Manage Orders</a></li>
+    <li><a href="/kitchen">Kitchen Display</a></li>
+    <li><a href="/billing">Billing Management</a></li>
+</ul>
+
+<hr>
+
+<h2>Booking Reminders</h2>
+
+{% if reminders %}
+
+    {% for reminder in reminders %}
+
+        <div>
+            <h3>Upcoming Booking Reminder</h3>
+
+            <p>Customer: {{ reminder.name }}</p>
+
+            <p>Booking ID: {{ reminder.booking_id }}</p>
+
+            <p>Date: {{ reminder.booking_date }}</p>
+
+            <p>Time: {{ reminder.booking_time }}</p>
+
+            <p>Table Number: {{ reminder.table_number }}</p>
+
+            <p>Guests: {{ reminder.guests }}</p>
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No upcoming booking reminders.</p>
+
+{% endif %}
+
+{% endblock %}
